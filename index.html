@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SudoStudio — Interactive 3D Studio</title>
+    <meta name="description" content="SudoStudio builds immersive, scroll-driven 3D websites." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#20174e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="webgl" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a class="logo" href="#top" aria-label="SudoStudio"><img class="logo-mark" src="/logo-mark.svg" alt="" width="28" height="28" /><span><b>Sudo</b>Studio</span></a>
+      <nav class="nav-links">
+        <a href="#features">Product</a>
+        <a href="#work">Showcase</a>
+        <a href="#deep">Studio</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="btn btn-dark small" href="#pricing">Get started</a>
+    </header>
+
+    <main id="top">
+      <section class="panel hero">
+        <p class="eyebrow">Interactive 3D studio</p>
+        <!-- the visible headline is rendered in 3D (src/main.js); kept here for screen readers & SEO -->
+        <h1 class="sr-only">Build worlds, not pages.</h1>
+        <div class="hero-bottom">
+          <p class="lead">Scroll-driven 3D websites that feel alive — glass, light and motion, rendered in real time in the browser.</p>
+          <div class="actions">
+            <a class="btn btn-dark" href="#pricing">Start a project</a>
+            <a class="btn btn-ghost" href="#features">See how it works</a>
+          </div>
+        </div>
+        <div class="scroll-hint"><span></span>Scroll to explore</div>
+      </section>
+
+      <section class="panel features" id="features">
+        <div class="glass-card">
+          <span class="num">01</span>
+          <h2>Real-time scenes</h2>
+          <p>Physically based materials, glass refraction and bloom — running at 60fps on modern devices.</p>
+        </div>
+      </section>
+
+      <section class="panel features right">
+        <div class="glass-card">
+          <span class="num">02</span>
+          <h2>Scroll is the timeline</h2>
+          <p>Every scroll position maps to a camera keyframe. Your story moves exactly as fast as your visitor.</p>
+        </div>
+      </section>
+
+      <section class="panel features" id="work">
+        <div class="glass-card">
+          <span class="num">03</span>
+          <h2>Built for every screen</h2>
+          <p>Adaptive resolution keeps the experience smooth from phones to 5K displays.</p>
+        </div>
+      </section>
+
+      <section class="panel deep deep-head" id="deep">
+        <h2 class="sr-only">Below the surface, everything glows.</h2>
+        <p class="eyebrow light">Go deeper</p>
+        <p class="lead light">We design immersive brand stories — from product launches to portfolios — that people remember.</p>
+      </section>
+
+      <section class="panel deep stats">
+        <div class="stat"><b>3×</b><span>longer time on page</span></div>
+        <div class="stat"><b>60fps</b><span>adaptive rendering</span></div>
+        <div class="stat"><b>0</b><span>plugins to install</span></div>
+      </section>
+
+      <section class="panel deep cta" id="pricing">
+        <h2 class="big">Ready to dive in?</h2>
+        <p class="lead light">Tell us about your idea. We’ll get back within 24 hours.</p>
+        <div class="actions">
+          <a class="btn btn-light" href="mailto:hicastaw@gmail.com">Book a call</a>
+          <a class="btn btn-ghost light" href="#top">Back to top</a>
+        </div>
+        <footer>© 2026 SudoStudio</footer>
+      </section>
+    </main>
+
+    <div class="progress"><span id="progress-bar"></span></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
