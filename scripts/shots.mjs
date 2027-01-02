@@ -11,7 +11,6 @@ const viewports = [
   { name: 'desktop', viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 },
   { name: 'mobile', viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
 ];
-const stops = [0, 0.17, 0.33, 0.5, 0.58, 0.67, 0.84, 1];
 
 const browser = await chromium.launch({
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
@@ -29,10 +28,11 @@ for (const vp of viewports) {
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
   await page.waitForTimeout(2500); // let the 3D headline finish its entrance
 
-  for (const p of stops) {
-    await page.evaluate((p) => window.scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight)), p);
+  const count = await page.locator('.panel').count();
+  for (let i = 0; i < count; i++) {
+    await page.evaluate((i) => window.scrollTo(0, document.querySelectorAll('.panel')[i].offsetTop), i);
     await page.waitForTimeout(2500); // camera easing + 0.9s CSS reveal (slow on software WebGL)
-    const file = `${outDir}/${vp.name}-${String(Math.round(p * 100)).padStart(3, '0')}.png`;
+    const file = `${outDir}/${vp.name}-${String(i + 1).padStart(2, '0')}.png`;
     await page.screenshot({ path: file });
     console.log('saved', file);
   }
