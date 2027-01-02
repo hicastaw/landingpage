@@ -18,7 +18,14 @@ const isMobile = window.innerWidth < 768;
 /* Renderer / scene / camera                                           */
 /* ------------------------------------------------------------------ */
 const canvas = document.getElementById('webgl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+} catch (err) {
+  // no WebGL: CSS shows the HTML headlines and static backgrounds instead
+  document.documentElement.classList.add('no-webgl');
+  throw err;
+}
 const MAX_DPR = Math.min(window.devicePixelRatio, isMobile ? 1.5 : 1.75);
 const MIN_DPR = 0.75;
 // lite = fewer objects/particles on phones

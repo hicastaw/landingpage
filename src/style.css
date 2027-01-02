@@ -166,6 +166,15 @@ main { position: relative; z-index: 1; }
 .cta .actions { justify-content: center; }
 footer { margin-top: 80px; font-size: 13px; opacity: 0.5; }
 
+/* ---------- no-WebGL fallback ---------- */
+.no-webgl #webgl, .no-webgl .scroll-hint { display: none; }
+.no-webgl .sr-only {
+  position: static !important; width: auto; height: auto; margin: 0 0 28px; overflow: visible; clip: auto; white-space: normal;
+  font-size: clamp(40px, 6.5vw, 92px); line-height: 1; letter-spacing: -0.04em; font-weight: 800;
+}
+.no-webgl .hero-bottom { margin-top: 0; }
+.no-webgl .deep { background: #0b0636; }
+
 /* ---------- progress ---------- */
 .progress {
   position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
