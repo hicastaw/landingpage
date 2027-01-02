@@ -150,8 +150,38 @@ main { position: relative; z-index: 1; }
 .glass-card h2 { font-size: 32px; letter-spacing: -0.03em; margin: 12px 0; line-height: 1.1; }
 .glass-card p { color: var(--ink-soft); line-height: 1.6; }
 
-/* ---------- deep sections ---------- */
+/* ---------- selected work ---------- */
 .display { font-size: clamp(40px, 5vw, 72px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; text-wrap: balance; }
+.project {
+  display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+  align-items: center; justify-content: center; column-gap: 0;
+}
+.project.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+.project.flip .project-copy { order: 2; }
+.project-copy { position: relative; z-index: 1; }
+.project-copy .display { margin-bottom: 32px; white-space: nowrap; }
+.project .glass-card { background: rgba(255, 255, 255, 0.55); }
+.glass-card h3 { font-size: 32px; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 12px; }
+.glass-card .meta { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--ink); }
+
+/* the screens hang in space at the same angle as the 3D cards */
+.stage { --turn: -12deg; perspective: 1500px; margin-left: -40px; }
+.flip .stage { --turn: 12deg; margin: 0 -40px 0 0; }
+.slab, .phones img {
+  transform: rotateY(calc(var(--turn) + var(--tilt-x, 0) * 5deg)) rotateX(calc(3deg - var(--tilt-y, 0) * 4deg));
+}
+.slab {
+  padding: 12px; border-radius: 30px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.75), rgba(194, 181, 255, 0.45) 55%, rgba(255, 207, 233, 0.6));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 50px 100px rgba(60, 30, 140, 0.28);
+}
+.slab img { display: block; width: 100%; height: auto; border-radius: 20px; }
+.phones { display: flex; justify-content: center; margin-left: 0; }
+.phones img { width: auto; height: min(70vh, 680px); filter: drop-shadow(0 40px 50px rgba(60, 30, 140, 0.28)); }
+.phones img + img { margin: 7vh 0 0 -32px; }
+
+/* ---------- deep sections ---------- */
 .deep { color: var(--white); }
 .big {
   font-size: clamp(40px, 6.5vw, 92px);
@@ -217,6 +247,20 @@ footer { margin-top: 80px; font-size: 13px; opacity: 0.5; }
   .steps li { display: grid; grid-template-columns: 76px 1fr; align-items: baseline; padding: 18px 0; }
   .steps li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
   .steps b { font-size: 22px; margin: 0; }
+}
+
+@media (max-width: 960px) {
+  .project, .project.flip { grid-template-columns: minmax(0, 1fr); align-content: center; row-gap: 0; padding-top: 104px; padding-bottom: 48px; }
+  .project-copy, .project.flip .project-copy { display: contents; }
+  .project .display { order: 0; margin-bottom: 24px; }
+  .project .stage { order: 1; margin: 0; }
+  .project .glass-card { order: 2; position: relative; z-index: 1; max-width: 520px; width: 100%; margin: -28px auto 0; background: rgba(255, 255, 255, 0.72); }
+  .stage { --turn: -9deg; }
+  .flip .stage { --turn: 9deg; }
+  .phones img { height: min(46vh, 420px); }
+  .phones img + img { margin-top: 4vh; margin-left: -18px; }
+  .slab { padding: 7px; border-radius: 20px; }
+  .slab img { border-radius: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

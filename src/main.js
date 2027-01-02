@@ -196,7 +196,8 @@ function cardTexture(i) {
   return t;
 }
 
-const CARD_COUNT = 11;
+const CARD_COUNT = 11; // tunnel length, in card steps
+const CARDS_SHOWN = 4; // after these the HTML project panels take the cards' place
 const TUNNEL_START = -10;
 const TUNNEL_STEP = 6;
 const cardGeo = new RoundedBoxGeometry(2.4, 3.2, 0.08, 4, 0.18);
@@ -205,7 +206,7 @@ const frameMat = new THREE.MeshPhysicalMaterial({
   color: '#ffffff', transmission: 1, thickness: 0.4, roughness: 0.2, ior: 1.3, transparent: true, opacity: 0.85,
 });
 const cards = [];
-for (let i = 0; i < CARD_COUNT; i++) {
+for (let i = 0; i < CARDS_SHOWN; i++) {
   const g = new THREE.Group();
   const side = i % 2 === 0 ? -1 : 1;
   g.position.set(side * rand(1.9, 2.6), rand(-0.8, 0.8), TUNNEL_START - i * TUNNEL_STEP);
@@ -634,7 +635,7 @@ function updateFish(t, dt, motion) {
 const tunnelEnd = TUNNEL_START - (CARD_COUNT - 1) * TUNNEL_STEP; // -70
 const keys = [
   // p,    position,                lookAt
-  // HTML panels sit at p ≈ 0, .17, .33, .5 (tunnel) and .67, .83, 1 (deep)
+  // HTML panels sit at the p values in PANEL_STOPS
   [0.0, [0, 0, 7], [0, 0, 0]],
   [0.1, [0, 0.4, 2.5], [0, 0, -10]],
   [0.17, [0, 0, -6], [0, 0, -20]],
@@ -660,8 +661,9 @@ function remap(p) {
 
 const bgStops = [
   [0.0, '#f3dbe8'],
-  [0.22, '#e6dcf3'],
-  [0.45, '#d6d8e2'],
+  [0.22, '#ead6f5'],
+  [0.33, '#e2cbf7'],
+  [0.45, '#d8c4fa'],
   [0.53, '#7a6fc4'],
   [0.6, '#20174e'],
   [0.75, '#0b0636'],
@@ -676,12 +678,27 @@ function bgAt(p, out) {
   return out.copy(bgStops[bgStops.length - 1][1]);
 }
 
+// timeline position of each HTML .panel, in order (add an entry when adding a panel)
+const PANEL_STOPS = [0, 0.17, 0.25, 0.33, 0.41, 0.49, 0.67, 0.84, 1];
+const panels = [...document.querySelectorAll('.panel')];
+// The camera reaches a panel's stop when the panel fills the screen, and holds
+// there while a panel taller than the viewport scrolls through.
+function scrollToTimeline(y) {
+  const vh = window.innerHeight;
+  for (let i = 0; i < panels.length - 1; i++) {
+    const leave = panels[i].offsetTop + Math.max(0, panels[i].offsetHeight - vh);
+    const arrive = panels[i + 1].offsetTop;
+    if (y <= leave) return PANEL_STOPS[i];
+    if (y < arrive) return THREE.MathUtils.lerp(PANEL_STOPS[i], PANEL_STOPS[i + 1], (y - leave) / (arrive - leave));
+  }
+  return 1;
+}
+
 let target = 0;
 let progress = 0;
 const progressBar = document.getElementById('progress-bar');
 function readScroll() {
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  target = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  target = scrollToTimeline(window.scrollY);
 }
 window.addEventListener('scroll', readScroll, { passive: true });
 readScroll();
@@ -798,6 +815,11 @@ function tick(timestamp) {
     document.body.classList.toggle('dark', dark);
   }
   progressBar.style.height = `${progress * 100}%`;
+  // project screens tilt with the pointer, like the 3D objects around them
+  if (motion && progress > 0.25 && progress < 0.6) {
+    document.documentElement.style.setProperty('--tilt-x', pointerSmooth.x.toFixed(3));
+    document.documentElement.style.setProperty('--tilt-y', pointerSmooth.y.toFixed(3));
+  }
 
   // hero
   orb.rotation.y = t * 0.15 * motion;
