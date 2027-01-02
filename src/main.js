@@ -188,11 +188,8 @@ function cardTexture(i) {
   g.globalAlpha = 1;
   g.fillStyle = 'rgba(255,255,255,0.95)';
   g.font = '700 54px Inter, system-ui, sans-serif';
-  const titles = ['Launch', 'Story', 'Portfolio', 'Product', 'Event', 'Gallery'];
+  const titles = ['Web', 'Mobile', 'AI', 'Automation', '3D'];
   g.fillText(titles[i % titles.length], 40, 600);
-  g.font = '500 24px Inter, system-ui, sans-serif';
-  g.fillStyle = 'rgba(255,255,255,0.7)';
-  g.fillText(`Scene ${String(i + 1).padStart(2, '0')}`, 40, 640);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;
@@ -403,8 +400,8 @@ const inkMat = new THREE.MeshStandardMaterial({ color: '#1a1240', roughness: 0.6
 const heroText = new THREE.Group();
 scene.add(heroText);
 const heroLines = [
-  makeLine('Build worlds,', { materialFor: () => inkMat, delay: 0.15 }),
-  makeLine('not pages.', {
+  makeLine('Your idea,', { materialFor: () => inkMat, delay: 0.15 }),
+  makeLine('shipped.', {
     materialFor: gradientMaterials('#4a1fff', '#e8329a', { emissiveIntensity: 0.12, roughness: 0.45, envMapIntensity: 0.3, iridescence: 0.3 }),
     delay: 0.55,
   }),
@@ -439,7 +436,7 @@ function layoutText() {
     const vw = visibleWidth(dist);
     const vh = visibleHeight(dist);
     const w = Math.max(...heroLines.map((l) => l.userData.width));
-    const s = Math.min((vw * (narrow ? 0.86 : 0.55)) / w, vh * 0.15);
+    const s = Math.min((vw * (narrow ? 0.86 : 0.55)) / w, vh * 0.125);
     heroText.scale.setScalar(s);
     const left = -vw / 2 + vw * 0.06;
     // block (two lines) centred at ~40% from the top of the screen (higher on mobile)
